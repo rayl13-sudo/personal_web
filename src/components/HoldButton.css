@@ -1,0 +1,108 @@
+@property --hold-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.hold-action {
+  margin-top: 1.5rem;
+}
+
+.hold-button {
+  --hold-progress: 0;
+  --hold-fill: #d4dfc8;
+  --hold-wave: 8px;
+  --hold-edge: calc(var(--hold-progress) * (100% + var(--hold-wave)) - var(--hold-wave));
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-track);
+  border-radius: var(--control-radius);
+  background: var(--color-track);
+  color: var(--color-thumb);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: --hold-progress 200ms var(--motion-ease);
+}
+
+.hold-button[data-phase='holding'],
+.hold-button[data-phase='ready'],
+.hold-button[data-phase='done'] {
+  --hold-progress: 1;
+}
+
+.hold-button[data-phase='holding'] {
+  transition: --hold-progress var(--hold-time) linear;
+}
+
+.hold-button__labels {
+  display: grid;
+  align-items: center;
+}
+
+.hold-button__labels > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.hold-button__ready,
+.hold-button__done,
+.hold-button[data-phase='ready'] .hold-button__idle,
+.hold-button[data-phase='done'] .hold-button__idle {
+  visibility: hidden;
+}
+
+.hold-button[data-phase='ready'] .hold-button__ready,
+.hold-button[data-phase='done'] .hold-button__done {
+  visibility: visible;
+}
+
+.hold-button__fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  border-radius: calc(var(--control-radius) - 1px);
+  background: var(--hold-fill);
+  color: var(--color-track);
+  pointer-events: none;
+  /* The rectangle fills to the base of the moving wave. */
+  mask-image:
+    linear-gradient(#000 0 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10Q26 25 10 50T10 100H0Z'/%3E%3C/svg%3E");
+  mask-size: max(0px, calc(var(--hold-edge) + 1px)) 100%, var(--hold-wave) 100%;
+  mask-position: left top, calc(var(--hold-progress) * (100% + 2 * var(--hold-wave)) - var(--hold-wave)) top;
+  mask-repeat: no-repeat;
+}
+
+.hold-button__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-button,
+  .hold-button[data-phase='holding'] {
+    transition: none;
+  }
+
+  .hold-button[data-phase='holding'] .hold-button__fill {
+    opacity: 0;
+  }
+}

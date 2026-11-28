@@ -1,0 +1,215 @@
+.home-scene--work {
+  --work-straw: #ecdfb7;
+  --work-ink: var(--palette-plum);
+  --work-terracotta: #c89b89;
+  --work-rule: rgb(36 28 57 / 23%);
+  --scene-background:
+    radial-gradient(ellipse at 5% 95%, rgb(180 144 124 / 12%), transparent 45%),
+    linear-gradient(125deg, #f4eddb, var(--work-straw) 48%, #dfcf9f);
+  color: var(--work-ink);
+}
+
+.home-work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(calc(100% - var(--home-gutter) * 2), var(--home-width));
+  margin-inline: auto;
+  padding-block: var(--home-inset);
+}
+
+.home-work__heading {
+  position: relative;
+  min-width: 0;
+}
+
+.home-work h2 {
+  margin: 0;
+  color: var(--work-ink);
+  font-size: clamp(3.2rem, 7.3vw, 6.4rem);
+  font-weight: 650;
+  line-height: 0.94;
+  letter-spacing: -0.068em;
+  word-spacing: 0.035em;
+  text-wrap: initial;
+}
+
+.home-work h2 > span {
+  color: var(--palette-terracotta);
+}
+
+.home-work__rosette {
+  position: relative;
+  width: clamp(5.4rem, 10vw, 8.2rem);
+  aspect-ratio: 1;
+  margin-top: clamp(1.5rem, 3vw, 2.4rem);
+  margin-left: 0.35rem;
+  border-radius: 50%;
+  background: #baaacb;
+  transform: rotate(-14deg);
+}
+
+.home-work__rosette > span {
+  position: absolute;
+  inset: 15% -12%;
+  border: 1px solid var(--work-ink);
+  border-radius: 50%;
+  background: var(--work-terracotta);
+}
+
+.home-work__rosette > span:first-child {
+  transform: rotate(43deg);
+}
+
+.home-work__rosette > span:last-child {
+  transform: rotate(-43deg);
+}
+
+.home-work__rosette::after {
+  position: absolute;
+  inset: 30%;
+  border: 1px solid var(--work-ink);
+  border-radius: 50%;
+  background: #e4d9e6;
+  content: '';
+}
+
+.home-work__list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--work-rule);
+  list-style: none;
+}
+
+.home-work__item {
+  --entry-accent: var(--work-terracotta);
+  --entry-ink: var(--work-ink);
+}
+
+.home-work__item--research {
+  --entry-accent: var(--palette-mint);
+  --entry-ink: var(--palette-forest);
+}
+
+.home-work__item--experience {
+  --entry-accent: var(--palette-peach);
+  --entry-ink: var(--palette-cobalt);
+}
+
+.home-work__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+  min-height: 7.2rem;
+  padding-block: clamp(1rem, 2.1vw, 1.55rem);
+  border-top: 1px solid var(--work-rule);
+  color: var(--work-ink);
+  text-decoration: none;
+}
+
+.home-work__entry,
+.home-work__name,
+.home-work__description {
+  display: block;
+}
+
+.home-work__name {
+  color: var(--entry-ink);
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.home-work__description {
+  max-width: 49ch;
+  margin-top: 0.45rem;
+  color: #51464b;
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
+.home-work__arrow {
+  display: grid;
+  width: clamp(2.65rem, 4.6vw, 3.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--entry-ink);
+  border-radius: 50%;
+  background: var(--entry-accent);
+  color: var(--entry-ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 200ms var(--motion-ease), box-shadow 200ms var(--motion-ease);
+}
+
+.home-work__link:hover .home-work__arrow,
+.home-work__link:focus-visible .home-work__arrow {
+  transform: rotate(9deg) translateY(-2px);
+  box-shadow: -3px 4px 0 var(--entry-ink);
+}
+
+.home-work__link:focus-visible {
+  outline: 2px solid var(--work-ink);
+  outline-offset: 5px;
+}
+
+.home-dissolve:is([data-pinned], [data-measuring]) .home-work {
+  align-items: center;
+  padding-block: 0;
+}
+
+@media (max-width: 760px) {
+  .home-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .home-work__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .home-work h2 {
+    max-width: 7.5ch;
+    font-size: clamp(2.7rem, 10.6vw, 4.5rem);
+  }
+
+  .home-work__rosette {
+    flex: none;
+    width: clamp(3.5rem, 15.5vw, 5.4rem);
+    margin: 0 0.6rem 0 0;
+  }
+
+  .home-work__link {
+    min-height: 6.8rem;
+    padding-block: 0.95rem;
+  }
+
+  .home-work__name {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .home-work__description {
+    font-size: 0.87rem;
+  }
+
+  .home-dissolve:is([data-pinned], [data-measuring]) .home-work__link {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-work__arrow {
+    transition: none;
+  }
+
+  .home-work__link:hover .home-work__arrow,
+  .home-work__link:focus-visible .home-work__arrow {
+    transform: none;
+  }
+}

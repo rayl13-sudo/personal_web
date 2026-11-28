@@ -1,25 +1,44 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { ContentSection } from './ContentSection'
-import { PageHeader } from './PageHeader'
+import { PageHeader, type PageHeaderTone } from './PageHeader'
+import { TagList } from './TagList'
 
 type ProjectDetailsProps = {
   name: string
+  description: string
+  category: string
+  backTo: string
+  backLabel: string
+  technologies: readonly string[]
+  repositoryUrl?: string
+  tone?: PageHeaderTone
+  children: ReactNode
 }
 
-export function ProjectDetails({ name }: ProjectDetailsProps) {
+export function ProjectDetails({
+  name,
+  description,
+  category,
+  backTo,
+  backLabel,
+  technologies,
+  repositoryUrl,
+  tone = 'plum',
+  children,
+}: ProjectDetailsProps) {
   return (
     <>
-      <Link className="back-link" to="/projects">← All projects</Link>
-      <PageHeader title={name} description={`Project details for ${name}.`} />
-      <ContentSection title="Overview">
-        <p>A description of the problem, project goals, and solution will go here.</p>
-      </ContentSection>
-      <ContentSection title="My contributions">
-        <p>Implementation details, responsibilities, and outcomes will go here.</p>
-      </ContentSection>
-      <ContentSection title="Technologies">
-        <p>The languages, frameworks, and tools used will be listed here.</p>
-      </ContentSection>
+      <PageHeader
+        title={name}
+        description={description}
+        eyebrow={category}
+        tone={tone}
+        leading={<Link className="back-link" to={backTo}>← {backLabel}</Link>}
+      >
+        <TagList items={technologies} />
+        {repositoryUrl && <a className="button button-secondary" href={repositoryUrl}>GitHub repository <span aria-hidden="true">↗</span></a>}
+      </PageHeader>
+      {children}
     </>
   )
 }

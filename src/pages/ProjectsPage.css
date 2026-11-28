@@ -1,0 +1,253 @@
+.site-layout--interior .route-content > div.projects-room {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.site-layout--interior .page-container:has(.projects-room) {
+  padding-block-end: 0;
+}
+
+.projects-room {
+  --exhibition-ocean: #35536b;
+  --exhibition-slate: #26394d;
+  --exhibition-mint: #96c9bb;
+  --exhibition-lavender: #b8b2d9;
+  --exhibition-ink: #f4f5f0;
+  --exhibition-muted: #d1e0e6;
+  --exhibition-rule: #d1e0e646;
+  --exhibition-width: min(calc(100% - var(--site-gutter) * 2), var(--site-width));
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 74% 7%, color-mix(in srgb, var(--exhibition-ocean) 70%, transparent), transparent 54rem),
+    linear-gradient(180deg, var(--exhibition-slate), #283d52 54%, #29374e);
+  color: var(--exhibition-ink);
+}
+
+.projects-room__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.57fr) minmax(0, 0.76fr);
+  align-items: end;
+  gap: 1rem clamp(1.8rem, 5vw, 4.6rem);
+  width: var(--exhibition-width);
+  margin-inline: auto;
+  padding-block: calc(var(--site-header-space, 6rem) + clamp(1.75rem, 5vh, 3rem)) clamp(1.15rem, 4vh, 2.6rem);
+}
+
+.projects-room__intro .eyebrow {
+  margin-block-end: 0.85rem;
+  color: var(--exhibition-mint);
+  letter-spacing: 0.14em;
+}
+
+.projects-room__intro h1 {
+  max-width: none;
+  font-size: clamp(3.4rem, 7.7vw, 7.1rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+  word-spacing: 0.05em;
+  text-wrap: initial;
+}
+
+.projects-room__intro h1 span {
+  color: var(--exhibition-lavender);
+}
+
+.projects-room__description {
+  max-width: 33ch;
+  margin-block-end: 0.25rem;
+  color: var(--exhibition-muted);
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.6;
+}
+
+.projects-room__loading {
+  min-height: 60svh;
+}
+
+.projects-exhibition {
+  position: relative;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.projects-exhibition__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.projects-exhibition__light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.65;
+  background: radial-gradient(ellipse at 66% 50%, #8076ab32, transparent 62%);
+  pointer-events: none;
+}
+
+.projects-exhibition__viewport {
+  --exhibition-slide: min(calc(100cqi - clamp(3rem, 14cqi, 14rem)), var(--site-width));
+  --exhibition-edge: calc((100cqi - var(--exhibition-slide)) / 2);
+
+  position: relative;
+  container-type: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--exhibition-mint) transparent;
+  scroll-padding-inline: max(var(--site-gutter), 7%);
+}
+
+.projects-exhibition__viewport:focus-visible {
+  outline: 2px solid var(--exhibition-mint);
+  outline-offset: -2px;
+}
+
+.projects-exhibition__track {
+  position: relative;
+  display: flex;
+  align-items: start;
+  gap: clamp(1rem, 3cqi, 3.5rem);
+  width: max-content;
+  padding: clamp(1rem, 2vw, 1.75rem) var(--exhibition-edge) 1.8rem;
+}
+
+.projects-exhibition .projects-exhibit {
+  flex: 0 0 auto;
+  width: var(--exhibition-slide);
+}
+
+.projects-exhibition__navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, 0.75fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1.25rem, 3vw, 2.75rem);
+  width: var(--exhibition-width);
+  margin-inline: auto;
+  padding-bottom: 0.75rem;
+}
+
+.projects-exhibition__hint {
+  color: var(--exhibition-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.projects-exhibition__progress {
+  height: 2px;
+  background: var(--exhibition-rule);
+  border-radius: 1rem;
+}
+
+.projects-exhibition__progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--exhibition-mint), var(--exhibition-lavender));
+  transform-origin: left center;
+}
+
+.projects-exhibition__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.projects-exhibition__count {
+  margin-inline-end: 0.75rem;
+  color: var(--exhibition-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.projects-exhibition__count .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.projects-exhibition__controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--exhibition-rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--exhibition-ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.projects-exhibition__controls button:hover:not([aria-disabled="true"]) {
+  border-color: var(--exhibition-mint);
+  background: #96c9bb1c;
+}
+
+.projects-exhibition__controls button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.projects-room__context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem 1.5rem;
+  width: var(--exhibition-width);
+  margin-inline: auto;
+  padding-block: clamp(1.6rem, 4vw, 2.8rem) clamp(2.5rem, 6vw, 4.6rem);
+  border-top: 1px solid var(--exhibition-rule);
+  font-size: 0.96rem;
+}
+
+.projects-room__context p {
+  color: var(--exhibition-muted);
+}
+
+.projects-room__context a {
+  color: var(--exhibition-mint);
+  text-underline-offset: 0.32em;
+}
+
+.projects-room :focus-visible {
+  outline-color: var(--exhibition-mint);
+}
+
+@media (max-width: 900px) {
+  .projects-room__intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .projects-room__intro h1 {
+    font-size: clamp(3.4rem, 10vw, 6.25rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-exhibition__navigation {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .projects-exhibition__hint {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-exhibition__viewport {
+    scroll-behavior: auto;
+  }
+}

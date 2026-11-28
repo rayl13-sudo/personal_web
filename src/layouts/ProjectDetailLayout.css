@@ -1,0 +1,19 @@
+.site-layout--interior .route-content > article.project-detail-layout {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.site-layout--interior .page-container:has(.project-detail-layout) {
+  padding-block-end: 0;
+}
+
+.project-detail-layout {
+  --project-detail-width: min(calc(100% - var(--site-gutter) * 2), var(--site-width));
+
+  position: relative;
+  isolation: isolate;
+}
+
+.project-detail-layout [id] {
+  scroll-margin-block-start: calc(var(--site-header-space, 6rem) + 1rem);
+}

@@ -1,0 +1,166 @@
+.page-header--experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page-header--experience::before,
+.page-header--experience::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+}
+
+.page-header--experience::before {
+  right: -4rem;
+  bottom: -7rem;
+  width: clamp(17rem, 29vw, 31rem);
+  height: clamp(17rem, 29vw, 31rem);
+  border-radius: 57% 43% 0 0;
+  background: var(--theme-motif);
+  transform: rotate(-17deg);
+}
+
+.page-header--experience::after {
+  top: 28%;
+  right: clamp(2rem, 9vw, 10rem);
+  width: clamp(6rem, 11vw, 11rem);
+  height: clamp(2rem, 4.5vw, 4.5rem);
+  border: clamp(0.7rem, 1.5vw, 1.5rem) solid var(--theme-motif-secondary);
+  border-radius: 50%;
+  transform: rotate(-31deg);
+}
+
+.page-header--experience .page-header-inner {
+  padding-right: 22%;
+}
+
+.page-header--experience h1 {
+  max-width: 13ch;
+  letter-spacing: -0.065em;
+}
+
+.page-header--experience .eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--heading-accent) 58%, transparent);
+  border-radius: 0;
+}
+
+.page-header--experience .back-link {
+  display: flex;
+  width: fit-content;
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .section-heading h2 {
+  color: var(--theme-ink);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline {
+  margin-left: 0.4rem;
+  border-left: 2px solid var(--theme-primary);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-item::before {
+  top: 0.85rem;
+  left: -0.47rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-color: var(--theme-primary);
+  background: var(--theme-motif);
+  box-shadow: 0 0 0 4px var(--color-background);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-meta .eyebrow {
+  padding: 0.4rem 0.65rem;
+  background: var(--theme-motif-secondary);
+  color: var(--theme-ink);
+  font-size: 0.75rem;
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-organization {
+  margin: 0;
+  color: var(--theme-ink);
+  font-size: 1.5rem;
+  letter-spacing: -0.045em;
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-content {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 5px solid var(--theme-motif);
+  background: var(--theme-surface);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .timeline-content h2 {
+  color: var(--theme-ink);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .tag-list li {
+  border-color: var(--theme-rule);
+  background: var(--theme-tint);
+  color: var(--theme-accent);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .placeholder {
+  border: 1px dashed var(--theme-rule);
+  border-radius: 0;
+  background: var(--theme-paper);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .card {
+  border-color: var(--theme-rule);
+  border-radius: 0.2rem 2rem 0.2rem 0.2rem;
+  background: var(--theme-tint);
+}
+
+.site-layout--interior .route-content:has(> .page-header--experience) .architecture-flow {
+  border-color: var(--theme-rule);
+  border-radius: 0;
+  background: var(--theme-surface);
+}
+
+@media (max-width: 760px) {
+  .page-header--experience {
+    padding-bottom: 6.5rem;
+  }
+
+  .page-header--experience .page-header-inner {
+    padding-right: 0;
+  }
+
+  .page-header--experience::before {
+    right: -3rem;
+    bottom: -8rem;
+    width: 12rem;
+    height: 12rem;
+  }
+
+  .page-header--experience::after {
+    top: auto;
+    right: 1rem;
+    bottom: 1.5rem;
+    width: 4rem;
+    height: 1.6rem;
+    border-width: 0.45rem;
+  }
+
+  .page-header--experience h1 {
+    max-width: 15ch;
+    overflow-wrap: anywhere;
+  }
+}

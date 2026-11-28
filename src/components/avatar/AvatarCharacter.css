@@ -1,0 +1,393 @@
+.avatar-character {
+  --avatar-skin: #f4c0a0;
+  --avatar-ink: #3b2d38;
+  --avatar-shirt: #bf8183;
+  --avatar-pants: #40343c;
+  --avatar-pants-light: #514049;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.avatar-character--formal {
+  --avatar-shirt: #303442;
+}
+
+.avatar-character__layer,
+.avatar-character__joint,
+.avatar-character__pose,
+.avatar-character__body,
+.avatar-character__props {
+  position: absolute;
+  inset: 0;
+}
+
+/* All parts retain one source canvas: parent transforms carry their child joints. */
+.avatar-character__art {
+  position: absolute;
+  top: -7.4%;
+  left: 50%;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 117.15%;
+  aspect-ratio: 514 / 820;
+  translate: -50% 0;
+  user-select: none;
+}
+
+.avatar-character__pose {
+  transform: translateY(var(--rig-lift, 0%));
+}
+
+.avatar-character__shadow {
+  position: absolute;
+  z-index: -1;
+  top: 97%;
+  left: calc(33% + var(--rig-hips-x, 0%));
+  width: 34%;
+  height: 3%;
+  border-radius: 50%;
+  background: #25202f;
+  opacity: calc(var(--rig-shadow, 0.3) * 0.23);
+  filter: blur(1.1cqi);
+  transform: scale(calc(0.65 + var(--rig-shadow, 0.3) * 0.35));
+}
+
+.avatar-character__pelvis {
+  transform-origin: 50% 63%;
+  transform: translate(var(--rig-hips-x, 0%), var(--rig-hips-y, 0%)) rotate(var(--rig-hips-angle, 0deg));
+}
+
+.avatar-character__pelvis-fill {
+  position: absolute;
+  top: 60.5%;
+  left: 41.5%;
+  width: 17%;
+  height: 6%;
+  clip-path: polygon(15% 0, 85% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
+  background: linear-gradient(100deg, var(--avatar-pants-light), var(--avatar-pants) 65%);
+}
+
+.avatar-character__pelvis-art {
+  z-index: 2;
+  clip-path: polygon(44.5% 60.2%, 55.5% 60.2%, 55.5% 62.2%, 58% 64.8%, 52% 65.2%, 50% 64.4%, 48% 65.2%, 41% 64.8%, 44.5% 62.2%);
+}
+
+/* Resting pocket seams are removed when a hand leaves the original painted pocket. */
+.avatar-character__pocket-art {
+  z-index: 2;
+}
+
+.avatar-character__pocket-art--left {
+  --pocket-movement: max(sin(var(--rig-arm-left, 0deg)), calc(-1 * sin(var(--rig-arm-left, 0deg))), calc(.7 * sin(var(--rig-forearm-left, 0deg))), calc(-.7 * sin(var(--rig-forearm-left, 0deg))), calc(.6 * sin(var(--rig-wrist-left, 0deg))), calc(-.6 * sin(var(--rig-wrist-left, 0deg))));
+  clip-path: polygon(39.8% 59.3%, 45.3% 59.3%, 45.3% 64.8%, 39.8% 64.8%);
+  opacity: clamp(0, calc(1.75 - var(--pocket-movement) * 6.25 - var(--rig-hand-open-left, 0)), 1);
+}
+
+.avatar-character__pocket-art--right {
+  --pocket-movement: max(sin(var(--rig-arm-right, 0deg)), calc(-1 * sin(var(--rig-arm-right, 0deg))), calc(.7 * sin(var(--rig-forearm-right, 0deg))), calc(-.7 * sin(var(--rig-forearm-right, 0deg))), calc(.6 * sin(var(--rig-wrist-right, 0deg))), calc(-.6 * sin(var(--rig-wrist-right, 0deg))));
+  clip-path: polygon(54.7% 59.3%, 60.2% 59.3%, 60.2% 64.8%, 54.7% 64.8%);
+  opacity: clamp(0, calc(1.75 - var(--pocket-movement) * 6.25 - var(--rig-hand-open-right, 0)), 1);
+}
+
+.avatar-character__leg {
+  z-index: 1;
+}
+
+.avatar-character__leg--left {
+  --leg-clip: polygon(44.5% 60.4%, 50.8% 60.4%, 51% 64%, 49.8% 68%, 48.2% 93%, 50.2% 100%, 0 100%, 0 64%, 41.2% 64%, 44.5% 62.2%);
+  transform-origin: 44.5% 63%;
+  transform: rotate(var(--rig-leg-left, 0deg));
+}
+
+.avatar-character__leg--right {
+  --leg-clip: polygon(49.5% 60.4%, 55.5% 60.4%, 55.5% 62.4%, 58.8% 64%, 100% 64%, 100% 100%, 48.8% 100%, 48% 93%, 49.5% 68%, 50.5% 64%);
+  transform-origin: 55.5% 63%;
+  transform: rotate(var(--rig-leg-right, 0deg));
+}
+
+.avatar-character__thigh-art,
+.avatar-character__shin-art,
+.avatar-character__shoe-art {
+  clip-path: var(--leg-clip);
+}
+
+.avatar-character__thigh-art {
+  z-index: 2;
+  mask-image: linear-gradient(#000 0 79.5%, transparent 79.5%);
+}
+
+.avatar-character__shin-art {
+  z-index: 2;
+  mask-image: linear-gradient(transparent 0 77.6%, #000 77.6% 91.2%, transparent 91.2%);
+}
+
+.avatar-character__shoe-art {
+  mask-image: linear-gradient(transparent 0 90.8%, #000 90.8%);
+}
+
+.avatar-character__leg--left .avatar-character__shoe-art {
+  clip-path: polygon(0 91%, 48.2% 91%, 48.6% 95%, 48.4% 100%, 0 100%);
+}
+
+.avatar-character__leg--right .avatar-character__shoe-art {
+  clip-path: polygon(48.2% 91%, 100% 91%, 100% 100%, 48.4% 100%, 48.6% 95%);
+}
+
+.avatar-character__leg--left .avatar-character__knee {
+  transform-origin: 44% 79%;
+  transform: rotate(var(--rig-knee-left, 0deg));
+}
+
+.avatar-character__leg--right .avatar-character__knee {
+  transform-origin: 54.5% 79%;
+  transform: rotate(var(--rig-knee-right, 0deg));
+}
+
+.avatar-character__leg--left .avatar-character__ankle {
+  transform-origin: 41.8% 92.4%;
+  transform: rotate(var(--rig-ankle-left, 0deg));
+}
+
+.avatar-character__leg--right .avatar-character__ankle {
+  transform-origin: 55.5% 92.4%;
+  transform: rotate(var(--rig-ankle-right, 0deg));
+}
+
+/* Rounded underlaps are occluded at rest; they fill the inside bend of articulated knees. */
+.avatar-character__knee-fill,
+.avatar-character__ankle-fill {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(100deg, var(--avatar-pants-light), var(--avatar-pants) 65%);
+}
+
+.avatar-character__knee-fill {
+  top: 76.7%;
+  left: 39%;
+  width: 10%;
+  height: 4.6%;
+  transform: rotate(calc(var(--rig-knee-left, 0deg) * -.5));
+  opacity: clamp(0, calc(max(sin(var(--rig-knee-left, 0deg)), calc(-1 * sin(var(--rig-knee-left, 0deg)))) * 4), 1);
+}
+
+.avatar-character__leg--right .avatar-character__knee-fill {
+  left: 50.8%;
+  width: 6.2%;
+  transform: rotate(calc(var(--rig-knee-right, 0deg) * -.5));
+  opacity: clamp(0, calc(max(sin(var(--rig-knee-right, 0deg)), calc(-1 * sin(var(--rig-knee-right, 0deg)))) * 4), 1);
+}
+
+.avatar-character__ankle-fill {
+  top: 90.3%;
+  left: 37%;
+  width: 10%;
+  height: 4.2%;
+}
+
+.avatar-character__leg--right .avatar-character__ankle-fill {
+  left: 50.5%;
+  width: 9.5%;
+}
+
+.avatar-character__body {
+  z-index: 3;
+  transform-origin: 50% 62%;
+  transform: rotate(var(--rig-body-angle, 0deg)) scaleY(var(--rig-breath, 1));
+}
+
+.avatar-character__shirt-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(45% 41%, 55% 41%, 57% 43%, 56.3% 53%, 57% 55.5%, 56.1% 57.7%, 57.2% 59.2%, 54.3% 60.6%, 50% 61%, 46.5% 60.5%, 44.1% 58.4%, 43% 56.8%, 43.2% 55%, 42.9% 52.6%, 43.7% 47%, 42.7% 43%);
+  background: var(--avatar-shirt);
+}
+
+.avatar-character__torso {
+  z-index: 3;
+  clip-path: polygon(43.5% 38.5%, 56.5% 38.5%, 57.3% 42%, 56.9% 47%, 56.7% 53%, 57.4% 55.5%, 56.1% 57.7%, 57.2% 59.2%, 54.3% 60.6%, 50% 61%, 46.5% 60.5%, 44.1% 58.4%, 43% 56.8%, 43.2% 55%, 42.9% 52.6%, 43.7% 47%, 42.7% 42%);
+}
+
+.avatar-character__neck {
+  z-index: 1;
+  transform-origin: 50% 40.5%;
+  transform: rotate(var(--rig-neck, 0deg));
+}
+
+.avatar-character__neck-fill {
+  position: absolute;
+  top: 36.8%;
+  left: 47.6%;
+  width: 4.8%;
+  height: 4.8%;
+  border-radius: 25%;
+  background: var(--avatar-skin);
+}
+
+.avatar-character__arm {
+  z-index: 2;
+}
+
+.avatar-character__arm--left {
+  transform-origin: 41% 43%;
+  transform: rotate(var(--rig-arm-left, 0deg));
+}
+
+.avatar-character__arm--right {
+  transform-origin: 59% 43%;
+  transform: rotate(var(--rig-arm-right, 0deg));
+}
+
+.avatar-character__shoulder-fill {
+  position: absolute;
+  top: 41.7%;
+  left: 40.2%;
+  width: 3.4%;
+  height: 5.5%;
+  border-radius: 50%;
+  background: var(--avatar-shirt);
+}
+
+.avatar-character__arm--right .avatar-character__shoulder-fill {
+  left: 56.4%;
+}
+
+.avatar-character__upper-arm {
+  z-index: 2;
+}
+
+.avatar-character__arm--left .avatar-character__upper-arm {
+  clip-path: polygon(41.8% 39.6%, 44% 39.6%, 44.9% 43%, 42.6% 53.3%, 40.1% 54.7%, 35.1% 51.5%, 36.4% 47.3%);
+}
+
+.avatar-character__arm--right .avatar-character__upper-arm {
+  clip-path: polygon(58.2% 39.6%, 56% 39.6%, 55.1% 43%, 57.4% 53.3%, 59.9% 54.7%, 64.9% 51.5%, 63.6% 47.3%);
+}
+
+.avatar-character__arm--left .avatar-character__forearm {
+  transform-origin: 39% 52%;
+  transform: rotate(var(--rig-forearm-left, 0deg));
+}
+
+.avatar-character__arm--right .avatar-character__forearm {
+  transform-origin: 61% 52%;
+  transform: rotate(var(--rig-forearm-right, 0deg));
+}
+
+.avatar-character__arm--left .avatar-character__forearm-art {
+  clip-path: polygon(37.5% 51.5%, 42.7% 52.5%, 44.1% 58.9%, 41.2% 59.2%, 38.4% 58.4%, 37% 54.5%);
+}
+
+.avatar-character__arm--right .avatar-character__forearm-art {
+  clip-path: polygon(62.5% 51.5%, 57.3% 52.5%, 55.9% 59.1%, 58.8% 59.4%, 61.6% 58.4%, 63% 54.5%);
+}
+
+.avatar-character__elbow-fill {
+  position: absolute;
+  top: 51%;
+  left: 38%;
+  width: 3%;
+  height: 5%;
+  border-radius: 50%;
+  background: var(--avatar-skin);
+}
+
+.avatar-character__arm--right .avatar-character__elbow-fill {
+  left: 59%;
+}
+
+.avatar-character__arm--left .avatar-character__wrist {
+  transform-origin: 42.6% 58.7%;
+  transform: rotate(var(--rig-wrist-left, 0deg));
+}
+
+.avatar-character__arm--right .avatar-character__wrist {
+  transform-origin: 57.8% 58.9%;
+  transform: rotate(var(--rig-wrist-right, 0deg));
+}
+
+.avatar-character__wrist-fill {
+  position: absolute;
+  top: 58%;
+  left: 41.2%;
+  width: 2.8%;
+  height: 2.2%;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #ffdab6, var(--avatar-skin));
+}
+
+.avatar-character__arm--right .avatar-character__wrist-fill {
+  top: 58.2%;
+  left: 56.4%;
+}
+
+.avatar-character__arm--left .avatar-character__hand-art {
+  clip-path: polygon(40.7% 58%, 43.8% 57.9%, 45% 59.2%, 44.2% 61%, 42.8% 62.5%, 41.2% 60.4%);
+  opacity: calc(1 - var(--rig-hand-open-left, 0));
+}
+
+.avatar-character__arm--right .avatar-character__hand-art {
+  clip-path: polygon(59.3% 58.2%, 56.2% 58.1%, 55% 59.4%, 55.8% 61.2%, 57.2% 62.7%, 58.8% 60.6%);
+  opacity: calc(1 - var(--rig-hand-open-right, 0));
+}
+
+.avatar-character__open-hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+}
+
+.avatar-character__arm--left .avatar-character__open-hand {
+  opacity: var(--rig-hand-open-left, 0);
+}
+
+.avatar-character__arm--right .avatar-character__open-hand {
+  opacity: var(--rig-hand-open-right, 0);
+}
+
+.avatar-character__head {
+  z-index: 5;
+  transform-origin: 50% 38%;
+  transform: translateX(var(--rig-head-x, 0%)) rotate(var(--rig-head-angle, 0deg));
+}
+
+.avatar-character__head-art {
+  clip-path: inset(9.8% 0 61.3%);
+}
+
+.avatar-character__hair {
+  clip-path: inset(0 0 88.6%);
+  transform-origin: 50% 12%;
+  transform: rotate(var(--rig-hair-angle, 0deg));
+}
+
+/* Accessories inherit torso/weight motion without introducing another transform or coordinate frame. */
+.avatar-character__props {
+  z-index: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-character__pose,
+  .avatar-character__joint,
+  .avatar-character__body,
+  .avatar-character__hair {
+    transform: none;
+  }
+
+  .avatar-character__open-hand {
+    display: none;
+  }
+
+  .avatar-character__arm .avatar-character__hand-art,
+  .avatar-character__pocket-art {
+    opacity: 1;
+  }
+}

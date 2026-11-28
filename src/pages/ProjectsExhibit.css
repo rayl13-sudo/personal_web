@@ -1,0 +1,374 @@
+.projects-exhibit {
+  --exhibit-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  --exhibit-areas: 'art copy';
+  --exhibit-ink: var(--exhibition-ink, #f4eee7);
+  --exhibit-muted: var(--exhibition-muted, #becbd0);
+  --exhibit-mint: var(--exhibition-mint, #b2ceca);
+  --exhibit-lavender: var(--exhibition-lavender, #d6cbe6);
+  --exhibit-rule: var(--exhibition-rule, #b2ceca38);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--exhibit-columns);
+  grid-template-areas: var(--exhibit-areas);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-width: 0;
+  color: var(--exhibit-ink);
+}
+
+.projects-exhibit--research-loop {
+  --exhibit-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  --exhibit-areas: 'copy art';
+}
+
+.projects-exhibit__copy {
+  grid-area: copy;
+  min-width: 0;
+  padding-block: 0.5rem;
+}
+
+.projects-exhibit__kicker {
+  max-width: 32rem;
+  margin: 0 0 1.1rem;
+  color: var(--exhibit-mint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.62rem, 0.8vw, 0.72rem);
+  font-weight: 450;
+  line-height: 1.65;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.projects-exhibit--research-loop .projects-exhibit__kicker {
+  color: var(--exhibit-lavender);
+}
+
+.projects-exhibit__title {
+  margin: 0 0 1.4rem;
+  color: var(--exhibit-ink);
+  font-size: clamp(2.25rem, 4.3vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+}
+
+.projects-exhibit__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projects-exhibit__description {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--exhibit-muted);
+  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.projects-exhibit .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 1.3rem 0 0;
+  list-style: none;
+}
+
+.projects-exhibit .tag-list li {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--exhibit-rule);
+  border-radius: 0.1rem;
+  background: transparent;
+  color: var(--exhibit-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.61rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.projects-exhibit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.7rem;
+}
+
+.projects-exhibit__detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  max-width: 100%;
+  min-height: 2.65rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--exhibit-mint);
+  color: #20333e;
+  background: var(--exhibit-mint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.projects-exhibit--research-loop .projects-exhibit__detail-link {
+  border-color: var(--exhibit-lavender);
+  background: var(--exhibit-lavender);
+}
+
+.projects-exhibit__detail-link span {
+  flex-shrink: 0;
+}
+
+.projects-exhibit__detail-link:hover {
+  border-color: var(--exhibit-ink);
+  background: var(--exhibit-ink);
+}
+
+.projects-exhibit__repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.45rem;
+  color: var(--exhibit-ink);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--exhibit-rule);
+  text-underline-offset: 0.3em;
+}
+
+.projects-exhibit__repository-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.projects-exhibit :is(.projects-exhibit__title a, .projects-exhibit__detail-link, .projects-exhibit__repository-link):focus-visible {
+  outline: 2px solid var(--exhibit-mint);
+  outline-offset: 0.35rem;
+}
+
+.projects-exhibit__art {
+  grid-area: art;
+  position: relative;
+  min-width: 0;
+}
+
+.projects-exhibit .project-artwork {
+  width: 100%;
+  margin: 0;
+}
+
+.projects-exhibit .project-artwork__composition {
+  padding: 0.75rem 1.25rem 2rem 0.25rem;
+}
+
+.projects-exhibit .project-artwork__map {
+  border-color: #e9dfd34d;
+  border-radius: 0.2rem;
+  background: #f2efe7;
+  box-shadow: 0 1.5rem 2rem -1.5rem #07132099;
+}
+
+.projects-exhibit .project-artwork__mascot {
+  right: 0;
+  width: clamp(5rem, 22%, 8rem);
+}
+
+.projects-exhibit .project-artwork figcaption {
+  padding-top: 0.2rem;
+  color: var(--exhibit-muted);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+.projects-exhibit .project-artwork figcaption a {
+  color: var(--exhibit-mint);
+  text-underline-offset: 0.16em;
+}
+
+.projects-exhibit .project-artwork figcaption a:focus-visible {
+  outline: 2px solid var(--exhibit-mint);
+  outline-offset: 0.2rem;
+}
+
+/* Keep the same conceptual diagram legible in an open exhibition composition. */
+.projects-exhibit .supercrawler-flow {
+  --flow-slate: transparent;
+  --flow-mint: var(--exhibit-mint);
+  --flow-beige: var(--exhibit-lavender);
+  --flow-ink: var(--exhibit-ink);
+  --flow-muted: var(--exhibit-muted);
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.projects-exhibit .supercrawler-flow__heading {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.2rem;
+  border-bottom: 1px solid var(--exhibit-rule);
+  font-size: 0.72rem;
+}
+
+.projects-exhibit .supercrawler-flow__heading-note {
+  font-size: 0.54rem;
+}
+
+.projects-exhibit .supercrawler-flow__stage {
+  width: min(100%, 20rem);
+}
+
+.projects-exhibit .supercrawler-flow__support {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  padding-top: 0.75rem;
+  margin-top: 0.2rem;
+  border-color: var(--exhibit-rule);
+}
+
+.projects-exhibit .supercrawler-flow__support-row strong {
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+.projects-exhibit .supercrawler-flow__support-row p {
+  font-size: 0.66rem;
+  line-height: 1.55;
+}
+
+.projects-exhibit .supercrawler-flow__caption {
+  margin-top: 0.65rem;
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 901px) and (max-height: 720px) {
+  .projects-exhibit {
+    gap: clamp(1.5rem, 3vw, 2.7rem);
+  }
+
+  .projects-exhibit__kicker {
+    margin-bottom: 0.8rem;
+  }
+
+  .projects-exhibit__title {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 3.8vw, 3.4rem);
+  }
+
+  .projects-exhibit__description {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .projects-exhibit .tag-list {
+    margin-top: 1rem;
+  }
+
+  .projects-exhibit__actions {
+    margin-top: 1.2rem;
+  }
+
+  .projects-exhibit .supercrawler-flow__stage {
+    width: min(100%, 17rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-exhibit {
+    --exhibit-columns: minmax(0, 1fr);
+    --exhibit-areas: 'copy' 'art';
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .projects-exhibit__copy {
+    max-width: 42rem;
+  }
+
+  .projects-exhibit__kicker {
+    font-size: 0.68rem;
+  }
+
+  .projects-exhibit__title {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .projects-exhibit__description {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .projects-exhibit .tag-list li {
+    font-size: 0.65rem;
+  }
+
+  .projects-exhibit__art {
+    width: 100%;
+    max-width: 48rem;
+  }
+
+  .projects-exhibit .supercrawler-flow {
+    max-width: 38rem;
+  }
+
+  .projects-exhibit .supercrawler-flow__stage {
+    width: min(100%, 25rem);
+  }
+
+  .projects-exhibit .supercrawler-flow__support-row strong,
+  .projects-exhibit .supercrawler-flow__support-row p {
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-exhibit {
+    gap: 2rem;
+  }
+
+  .projects-exhibit__title {
+    font-size: clamp(2rem, 10.5vw, 3rem);
+  }
+
+  .projects-exhibit__description {
+    font-size: 0.95rem;
+  }
+
+  .projects-exhibit__actions {
+    gap: 0.75rem 1.2rem;
+  }
+
+  .projects-exhibit .project-artwork__composition {
+    padding: 0.5rem 0.5rem 1.6rem 0;
+  }
+
+  .projects-exhibit .project-artwork__mascot {
+    right: -0.1rem;
+    width: 5.5rem;
+  }
+
+  .projects-exhibit .project-artwork figcaption {
+    font-size: 0.62rem;
+  }
+
+  .projects-exhibit .supercrawler-flow__support {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-exhibit__detail-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,87 @@
+.avatar-face {
+  --face-open: clamp(0, var(--rig-blink, 1), 1);
+  --face-wide: clamp(0, var(--rig-eye-wide, 0), 1);
+  --face-aperture: calc(var(--face-open) * (1 + var(--face-wide) * 0.16));
+  --face-surprise: clamp(0, var(--rig-surprise, 0), 1);
+  --face-frown: calc(clamp(0, var(--rig-frown, 0), 1) * (1 - var(--face-surprise)));
+  --face-smile: calc(clamp(0, var(--rig-smile, 0), 1) * (1 - var(--face-surprise)) * (1 - clamp(0, var(--rig-frown, 0), 1)));
+
+  position: absolute;
+  top: -7.4%;
+  left: 50%;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 117.15%;
+  aspect-ratio: 514 / 820;
+  overflow: visible;
+  translate: -50% 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.avatar-face__aperture {
+  transform-box: view-box;
+  transform: scaleY(var(--face-aperture));
+}
+
+.avatar-face__aperture--left { transform-origin: 214px 256px; }
+.avatar-face__aperture--right { transform-origin: 302px 255px; }
+
+.avatar-face__pupil {
+  transform: translate(calc(var(--rig-gaze-x, 0) * 4.5px), calc(var(--rig-gaze-y, 0) * 3px));
+}
+
+.avatar-face__lash {
+  opacity: clamp(0, calc(var(--face-open) * 4), 1);
+}
+
+.avatar-face__closed {
+  opacity: calc(1 - var(--face-open));
+}
+
+.avatar-face__brow {
+  transform-box: view-box;
+}
+
+.avatar-face__brow--left {
+  transform-origin: 207px 223px;
+  transform: translateY(calc(var(--rig-brow-left, 0) * -1px)) rotate(var(--rig-brow-angle, 0deg));
+}
+
+.avatar-face__brow--right {
+  transform-origin: 295px 221px;
+  transform: translateY(calc(var(--rig-brow-right, 0) * -1px)) rotate(calc(var(--rig-brow-angle, 0deg) * -1));
+}
+
+.avatar-face__mask-lens {
+  transform-box: view-box;
+  transform: translate(calc(var(--rig-gaze-x, 0) * 1.5px), calc(var(--rig-gaze-y, 0) * 1px)) scaleY(var(--face-aperture));
+}
+
+.avatar-face__mask-lens--left { transform-origin: 215px 255px; }
+.avatar-face__mask-lens--right { transform-origin: 299px 255px; }
+
+.avatar-face__mouth-underpaint {
+  opacity: clamp(0, calc(var(--face-smile) + var(--face-surprise) + var(--face-frown)), 1);
+}
+
+.avatar-face__mouth--smile { opacity: var(--face-smile); }
+.avatar-face__mouth--surprise { opacity: var(--face-surprise); }
+.avatar-face__mouth--frown { opacity: var(--face-frown); }
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-face__pupil,
+  .avatar-face__brow {
+    transform: none;
+  }
+
+  .avatar-face__aperture,
+  .avatar-face__mask-lens {
+    transform: scaleY(1);
+  }
+
+  .avatar-face__closed {
+    opacity: 0;
+  }
+}

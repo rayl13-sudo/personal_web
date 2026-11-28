@@ -1,0 +1,160 @@
+:root {
+  --palette-ocean: #243b4a;
+  --palette-forest: #174346;
+  --palette-mint: #a6d0bd;
+  --palette-cobalt: #425c9a;
+  --palette-peach: #f4ddd2;
+  --palette-terracotta: #8b463d;
+  --palette-powder-blue: #e6ebf4;
+  --palette-slate: #354966;
+  --palette-slate-indigo: #3c486b;
+  --palette-dusty-rose: #50374e;
+  --palette-deep-teal: #285158;
+  --palette-ocean-blue: #35536b;
+}
+
+.site-nav {
+  --nav-surface: var(--palette-plum);
+  --nav-opacity: 91%;
+  --nav-ink: var(--palette-cream);
+  --nav-pill: var(--palette-cream);
+  --nav-pill-ink: var(--palette-plum);
+}
+
+.site-nav[data-nav-section='/about'] {
+  --nav-surface: color-mix(in srgb, var(--palette-cream) 68%, var(--palette-peach));
+  --nav-opacity: 86%;
+  --nav-ink: var(--palette-plum);
+  --nav-pill: color-mix(in srgb, var(--palette-dusty-rose) 76%, var(--theme-motif));
+  --nav-pill-ink: var(--palette-cream);
+}
+
+.site-nav[data-nav-section='/experience'] {
+  --nav-surface: var(--palette-slate-indigo);
+  --nav-pill: var(--theme-motif-secondary);
+  --nav-pill-ink: var(--palette-slate-indigo);
+}
+
+.site-nav[data-nav-section='/research'] {
+  --nav-surface: var(--research-deep);
+  --nav-pill: color-mix(in srgb, var(--theme-motif) 38%, var(--palette-cream));
+  --nav-pill-ink: var(--research-deep);
+}
+
+.site-nav[data-nav-section='/projects'] {
+  --nav-surface: var(--palette-ocean);
+  --nav-pill: color-mix(in srgb, var(--theme-motif) 40%, var(--palette-cream));
+  --nav-pill-ink: var(--palette-ocean);
+}
+
+.site-nav[data-nav-section='/resume'] {
+  --nav-surface: var(--palette-powder-blue);
+  --nav-opacity: 86%;
+  --nav-ink: var(--palette-slate);
+  --nav-pill: var(--palette-slate);
+  --nav-pill-ink: var(--palette-cream);
+}
+
+.site-layout--interior {
+  --theme-primary: var(--palette-plum);
+  --theme-ink: var(--palette-plum);
+  --theme-accent: var(--palette-plum-light);
+  --theme-motif: #d8c5e9;
+  --theme-motif-secondary: #e2c5ba;
+  --theme-paper: var(--palette-cream);
+  --theme-surface: #fffaf5;
+  --theme-tint: var(--palette-lavender);
+  --theme-rule: color-mix(in srgb, var(--theme-ink) 24%, transparent);
+  --theme-muted: color-mix(in srgb, var(--theme-ink) 81%, #817b7c);
+  --heading-text: #f9f5ef;
+  --heading-description: color-mix(in srgb, var(--heading-text) 80%, var(--theme-primary));
+  --heading-accent: var(--theme-motif);
+  --header-background:
+    radial-gradient(ellipse at 86% 110%, color-mix(in srgb, var(--theme-motif) 21%, transparent), transparent 60%),
+    var(--theme-primary);
+}
+
+.site-layout--interior:has(.page-header--project, .project-detail-layout) {
+  --theme-primary: var(--palette-ocean);
+  --theme-ink: var(--palette-ocean);
+  --theme-accent: #366263;
+  --theme-motif: #b2ceca;
+  --theme-motif-secondary: #ddceba;
+  --theme-paper: #f2efe7;
+  --theme-surface: #f9f7f0;
+  --theme-tint: #dfe8e3;
+  --header-background:
+    radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--theme-motif) 18%, transparent), transparent 50%),
+    radial-gradient(ellipse at 1% 10%, color-mix(in srgb, var(--theme-motif-secondary) 11%, transparent), transparent 45%),
+    var(--theme-primary);
+}
+
+.site-layout--interior:has(.page-header--research) {
+  --research-deep: #19383f;
+  --theme-primary: var(--palette-deep-teal);
+  --theme-ink: #24383d;
+  --theme-accent: #285158;
+  --theme-motif: #96ddc9;
+  --theme-motif-secondary: #acc5d4;
+  --theme-paper: #f5f1e8;
+  --theme-surface: #fbf8ef;
+  --theme-tint: #e4ebe5;
+  --heading-text: var(--theme-paper);
+  --heading-description: #d8e5e2;
+  --header-background:
+    radial-gradient(ellipse at 78% 44%, rgb(150 221 201 / 10%), transparent 48%),
+    linear-gradient(180deg, transparent 58%, var(--research-deep)),
+    linear-gradient(116deg,
+      color-mix(in srgb, var(--research-deep), var(--palette-slate-indigo) 32%),
+      var(--theme-primary) 58%,
+      color-mix(in srgb, var(--theme-primary), var(--palette-ocean-blue) 37%)),
+    var(--theme-primary);
+}
+
+.site-layout--interior:has(.page-header--experience) {
+  --theme-primary: var(--palette-cobalt);
+  --theme-ink: #2d3e64;
+  --theme-accent: #3c5282;
+  --theme-motif: #efc6bc;
+  --theme-motif-secondary: #d6cbe6;
+  --theme-paper: #f1eff4;
+  --theme-surface: #f9f7fa;
+  --theme-tint: #e5dfed;
+  --heading-description: #ece5ef;
+  --heading-accent: #ffe4d9;
+  --header-background: var(--theme-primary);
+}
+
+.site-layout--interior:has(.page-header--about) {
+  --theme-primary: var(--palette-terracotta);
+  --theme-ink: var(--palette-plum);
+  --theme-accent: var(--palette-terracotta);
+  --theme-motif: #e8b9a9;
+  --theme-motif-secondary: #dcc9dd;
+  --theme-paper: #faf1eb;
+  --theme-surface: #fff8f3;
+  --theme-tint: #f4e3db;
+  --heading-text: var(--theme-ink);
+  --heading-description: #5e4651;
+  --heading-accent: #743b36;
+  --header-background:
+    radial-gradient(ellipse at 100% 104%, transparent 34%, rgb(139 70 61 / 12%) 34.2% 34.5%, transparent 34.7% 44%, rgb(139 70 61 / 10%) 44.2% 44.5%, transparent 44.7%),
+    radial-gradient(ellipse at 92% 88%, color-mix(in srgb, var(--theme-motif) 65%, transparent), transparent 56%),
+    radial-gradient(ellipse at 76% 0%, color-mix(in srgb, var(--theme-motif-secondary) 63%, transparent), transparent 53%),
+    var(--palette-peach);
+}
+
+.site-layout--interior:has(.page-header--resume) {
+  --theme-primary: var(--palette-slate);
+  --theme-ink: #293950;
+  --theme-accent: #485d7d;
+  --theme-motif: #c5cee1;
+  --theme-motif-secondary: #d4c9e6;
+  --theme-paper: #f1f4f8;
+  --theme-surface: #f9fbfd;
+  --theme-tint: color-mix(in srgb, var(--theme-motif) 50%, var(--theme-surface));
+  --heading-text: var(--theme-ink);
+  --heading-description: #475871;
+  --heading-accent: #3e5271;
+  --header-background: linear-gradient(118deg, var(--palette-powder-blue) 50%, #dbe3f0 75%, var(--theme-motif-secondary));
+}

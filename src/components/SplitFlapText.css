@@ -1,0 +1,114 @@
+.split-flap-text {
+  display: inline-block;
+}
+
+.split-flap-text__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.split-flap-text__board {
+  display: flex;
+  gap: 0.085em;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.split-flap-text__tile {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 0.79em;
+  height: 1.12em;
+  overflow: hidden;
+  border-radius: 0.11em;
+  background: #1e201f;
+  box-shadow: 0 0.08em 0.23em rgb(0 0 0 / 28%);
+  perspective: 9em;
+}
+
+.split-flap-text__tile::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: inherit;
+  background: linear-gradient(transparent calc(50% - 0.75px), rgb(0 0 0 / 75%) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  pointer-events: none;
+  content: '';
+}
+
+.split-flap-text__half {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.split-flap-text__top {
+  top: 0;
+  background: linear-gradient(#444843, #373b37);
+}
+
+.split-flap-text__bottom {
+  bottom: 0;
+  background: linear-gradient(#2d302d, #343834);
+}
+
+.split-flap-text__half > span {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  height: 200%;
+  place-items: center;
+  color: #e9efdf;
+  text-shadow: 0 0.035em 0.06em rgb(0 0 0 / 40%);
+}
+
+.split-flap-text__top > span { top: 0; }
+.split-flap-text__bottom > span { bottom: 0; }
+
+.split-flap-text__turn {
+  display: contents;
+}
+
+.split-flap-text__front,
+.split-flap-text__back {
+  z-index: 2;
+  animation-duration: var(--split-flap-duration);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.split-flap-text__front {
+  transform-origin: center bottom;
+  animation-name: split-flap-front;
+}
+
+.split-flap-text__back {
+  transform-origin: center top;
+  animation-name: split-flap-back;
+}
+
+@keyframes split-flap-front {
+  0% { transform: rotateX(0); }
+  50%, 100% { transform: rotateX(-90deg); filter: brightness(0.6); }
+}
+
+@keyframes split-flap-back {
+  0%, 50% { transform: rotateX(90deg); filter: brightness(0.65); }
+  100% { transform: rotateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-flap-text__turn {
+    display: none;
+  }
+}

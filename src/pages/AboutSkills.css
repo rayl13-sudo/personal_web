@@ -1,0 +1,562 @@
+.about-skills {
+  --about-skills-paper: #f8efeb;
+  --about-skills-ink: #50374e;
+  --about-skills-deep: #613841;
+  --about-skills-rose: #a06472;
+  --about-skills-ochre: #b47a30;
+
+  position: relative;
+  width: var(--about-width);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.2vw, 4.75rem) clamp(4.2rem, 8vw, 7.5rem);
+  color: var(--about-skills-ink);
+  isolation: isolate;
+}
+
+.about-skills__header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 1.5rem 4rem;
+  margin-bottom: clamp(3.25rem, 6vw, 5.7rem);
+}
+
+.about-skills__header h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--about-display);
+  font-size: clamp(3.2rem, 6.5vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+
+.about-skills__header h2 span {
+  display: block;
+  margin-left: 0.7em;
+  color: var(--about-skills-deep);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.08em;
+}
+
+.about-skills__header p {
+  max-width: 28ch;
+  margin: 0 0 0.5rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.about-skills__asterisk {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.6%;
+  width: clamp(2.1rem, 4.6vw, 4rem);
+  aspect-ratio: 1;
+  background-color: var(--about-skills-ochre);
+  clip-path: var(--about-sparkle);
+  rotate: -13deg;
+}
+
+.about-skills__composition {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+}
+
+.about-skills__group {
+  position: relative;
+  min-width: 0;
+}
+
+.about-skills__group h3 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0 0 2rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.about-skills__list {
+  position: relative;
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-skills__item {
+  position: relative;
+  min-width: 0;
+  width: max-content;
+  max-width: 100%;
+  transform-origin: center;
+}
+
+.about-skills__piece {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: inherit;
+}
+
+.about-skills__mark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.42em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.about-skills__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-skills__name {
+  position: relative;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.about-skills__group--languages {
+  grid-column: 1 / 8;
+  padding-top: 1rem;
+  border-top: 1px solid #a0647252;
+}
+
+.about-skills__group--languages .about-skills__list {
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 2.5rem 1rem;
+}
+
+.about-skills__item--python {
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 650;
+}
+
+.about-skills__item--python .about-skills__mark {
+  border: 1.5px solid currentColor;
+  border-radius: 0.38em;
+  rotate: 7deg;
+}
+
+.about-skills__item--cpp {
+  justify-self: center;
+  color: var(--about-skills-deep);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  font-style: italic;
+}
+
+.about-skills__item--cpp::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.1em -0.2em -0.16em -0.4em;
+  border: 1px solid #b47a3075;
+  border-radius: 49% 44% 58% 40%;
+  rotate: -13deg;
+  content: '';
+}
+
+.about-skills__item--cpp .about-skills__mark {
+  position: absolute;
+  top: -0.55em;
+  right: -0.55em;
+  font-size: 0.18em;
+  color: var(--about-skills-ochre);
+}
+
+.about-skills__item--javascript {
+  grid-column: 1 / 3;
+  justify-self: center;
+  margin-block: 0.6rem;
+  font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+  font-weight: 450;
+}
+
+.about-skills__item--javascript .about-skills__mark {
+  background: #d8b36f;
+  color: var(--about-skills-deep);
+  border-radius: 0.12em;
+  rotate: -6deg;
+}
+
+.about-skills__item--sql {
+  justify-self: center;
+  padding: 0.45em 0.65em;
+  border: 1px solid #a0647299;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-style: italic;
+}
+
+.about-skills__item--sql .about-skills__mark {
+  font-size: 0.29em;
+  border-block: 1px solid currentColor;
+  border-radius: 45%;
+}
+
+.about-skills__item--html-css {
+  font-size: clamp(1.08rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+}
+
+.about-skills__item--html-css .about-skills__mark {
+  font-size: 0.65em;
+}
+
+.about-skills__group--backend {
+  grid-column: 9 / 13;
+  margin-top: 4rem;
+  padding: 2.2rem 1.75rem 2.5rem;
+  rotate: -3deg;
+}
+
+.about-skills__group--backend::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #e9d3d6;
+  clip-path: polygon(2% 1%, 100% 0, 98% 94%, 0 100%);
+  content: '';
+}
+
+.about-skills__group--backend::after {
+  position: absolute;
+  top: -0.5rem;
+  left: 40%;
+  width: 4.6rem;
+  height: 1.1rem;
+  background: #dbbb82a6;
+  rotate: 7deg;
+  content: '';
+}
+
+.about-skills__group--backend .about-skills__list {
+  gap: 2rem;
+}
+
+.about-skills__item--fastapi {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 2.9vw, 2.7rem);
+  font-style: italic;
+}
+
+.about-skills__item--fastapi .about-skills__mark {
+  color: var(--about-skills-rose);
+  font-size: 0.75em;
+}
+
+.about-skills__item--rest-apis {
+  justify-self: end;
+  font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+}
+
+.about-skills__item--rest-apis .about-skills__mark {
+  width: 1.4em;
+  font-size: 0.9em;
+}
+
+.about-skills__group--databases {
+  grid-column: 2 / 7;
+  padding: 2rem 1rem 1.4rem;
+}
+
+.about-skills__group--databases::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -5% -10% -8%;
+  border-radius: 52% 43% 56% 47%;
+  background: #efdad4;
+  rotate: -9deg;
+  content: '';
+}
+
+.about-skills__group--databases h3 {
+  margin-left: 0.5rem;
+}
+
+.about-skills__group--databases .about-skills__list {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2rem 1rem;
+}
+
+.about-skills__item--postgresql {
+  grid-column: 1 / 3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.65rem, 3vw, 2.7rem);
+}
+
+.about-skills__item--postgresql .about-skills__mark {
+  border: 1px solid currentColor;
+  border-radius: 50% 50% 35% 35%;
+}
+
+.about-skills__item--sqlite {
+  font-size: clamp(1rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+}
+
+.about-skills__item--sqlite .about-skills__mark {
+  font-size: 0.35em;
+}
+
+.about-skills__item--supabase {
+  justify-self: end;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+}
+
+.about-skills__item--supabase .about-skills__piece {
+  gap: 0.2em;
+}
+
+.about-skills__item--supabase .about-skills__mark {
+  font-size: 0.6em;
+  color: var(--about-skills-rose);
+}
+
+.about-skills__group--tools {
+  grid-column: 8 / 13;
+  padding-top: 4rem;
+}
+
+.about-skills__group--tools h3 {
+  border-bottom: 1px solid #a0647252;
+  padding-bottom: 1.2rem;
+}
+
+.about-skills__group--tools .about-skills__list {
+  gap: 1.75rem;
+}
+
+.about-skills__item--git {
+  justify-self: end;
+  margin-right: 1.5rem;
+  font-size: clamp(2.2rem, 3.8vw, 3.3rem);
+  font-weight: 700;
+}
+
+.about-skills__item--git .about-skills__mark {
+  color: var(--about-skills-ochre);
+  font-size: 0.65em;
+}
+
+.about-skills__item--github {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-style: italic;
+}
+
+.about-skills__item--github .about-skills__mark {
+  font-size: 0.28em;
+}
+
+.about-skills__item--leaflet {
+  justify-self: end;
+  margin-right: 0.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+}
+
+.about-skills__item--leaflet .about-skills__mark {
+  font-size: 0.7em;
+}
+
+@media (max-width: 900px) {
+  .about-skills__header {
+    gap: 1.5rem;
+  }
+
+  .about-skills__asterisk {
+    right: 0;
+    top: -0.5rem;
+  }
+
+  .about-skills__composition {
+    gap: 4.5rem 1.5rem;
+  }
+
+  .about-skills__group--languages {
+    grid-column: 1 / 8;
+  }
+
+  .about-skills__group--backend {
+    grid-column: 8 / 13;
+    padding-inline: 1rem;
+    margin-top: 3rem;
+  }
+
+  .about-skills__group--databases {
+    grid-column: 1 / 7;
+  }
+
+  .about-skills__group--tools {
+    grid-column: 8 / 13;
+    padding-top: 1.5rem;
+  }
+
+  .about-skills__group--languages .about-skills__list {
+    gap: 2rem 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-skills {
+    padding-block: 3rem 5rem;
+  }
+
+  .about-skills__header {
+    grid-template-columns: 1fr;
+    margin-bottom: 4rem;
+    padding-inline: 0;
+  }
+
+  .about-skills__header h2 {
+    font-size: clamp(3.2rem, 14vw, 4.4rem);
+  }
+
+  .about-skills__header h2 span {
+    margin-left: 0.85em;
+  }
+
+  .about-skills__header p {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .about-skills__asterisk {
+    top: 0.15rem;
+    right: 0.2rem;
+    width: 2.1rem;
+  }
+
+  .about-skills__composition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4.5rem;
+    padding-inline: 0;
+  }
+
+  .about-skills__group--languages,
+  .about-skills__group--backend,
+  .about-skills__group--databases,
+  .about-skills__group--tools {
+    grid-column: 1;
+  }
+
+  .about-skills__group h3 {
+    font-size: 0.7rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .about-skills__item--python {
+    font-size: clamp(2rem, 8.8vw, 3.2rem);
+  }
+
+  .about-skills__item--cpp {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+  }
+
+  .about-skills__item--javascript {
+    margin-block: 0.35rem;
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .about-skills__item--sql {
+    font-size: 1.6rem;
+  }
+
+  .about-skills__item--html-css {
+    font-size: clamp(1rem, 4.6vw, 1.45rem);
+  }
+
+  .about-skills__group--backend {
+    width: 80%;
+    max-width: 22rem;
+    justify-self: end;
+    margin-top: 0;
+    margin-right: 0.3rem;
+    padding: 2rem 1.5rem 2.2rem;
+  }
+
+  .about-skills__item--fastapi {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+
+  .about-skills__item--rest-apis {
+    font-size: 1.2rem;
+  }
+
+  .about-skills__group--databases {
+    width: 92%;
+    margin-inline: 1%;
+    padding-inline: 0.5rem;
+  }
+
+  .about-skills__item--postgresql {
+    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+  }
+
+  .about-skills__item--sqlite {
+    font-size: 1.2rem;
+  }
+
+  .about-skills__item--supabase {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+  }
+
+  .about-skills__group--tools {
+    width: 91%;
+    justify-self: end;
+    padding-top: 0;
+    padding-right: 0.5rem;
+  }
+
+  .about-skills__item--git {
+    font-size: 2.6rem;
+  }
+
+  .about-skills__item--github {
+    font-size: 3.4rem;
+  }
+
+  .about-skills__item--leaflet {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .about-skills__group--databases .about-skills__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about-skills__item--postgresql {
+    grid-column: 1;
+  }
+
+  .about-skills__item--sqlite {
+    margin-left: 12%;
+  }
+}
+

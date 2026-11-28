@@ -1,0 +1,73 @@
+.site-layout {
+  --nav-top: max(1rem, env(safe-area-inset-top, 0px));
+  --nav-gutter: max(0.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --nav-inset: 6px;
+  --nav-label-height: 46px;
+  --nav-height: calc(var(--nav-label-height) + 2 * var(--nav-inset));
+  --avatar-offset: 0px;
+  --site-header-space: calc(var(--nav-top) + var(--nav-height) + var(--avatar-offset) + 0.75rem);
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  color: var(--palette-cream);
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  padding-top: var(--nav-top);
+}
+
+.site-nav {
+  --color-track: var(--nav-surface);
+  --color-track-ink: var(--nav-ink);
+  --color-thumb: var(--nav-pill);
+  --rs-thumb-ink: var(--nav-pill-ink);
+  --nav-color-transition: 180ms ease-in-out;
+
+  width: min(calc(100% - 2 * var(--nav-gutter)), 38rem);
+  margin-inline: auto;
+  pointer-events: auto;
+}
+
+.site-nav .rubber-segment {
+  --rs-inset: var(--nav-inset);
+  --rs-thumb-radius: 9999px;
+
+  border-radius: 9999px;
+  background-color: var(--color-track);
+  background-color: color-mix(in srgb, var(--color-track) var(--nav-opacity), transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-track-ink) 20%, transparent),
+    0 0.4rem 1.25rem rgb(36 28 57 / 18%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background-color var(--nav-color-transition), color var(--nav-color-transition), box-shadow var(--nav-color-transition);
+}
+
+.site-nav .rubber-segment__label {
+  min-height: var(--nav-label-height);
+}
+
+.site-nav .rubber-segment__thumb {
+  border-radius: 9999px;
+  transition: background-color var(--nav-color-transition), color var(--nav-color-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    --nav-color-transition: 0s;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-layout {
+    --nav-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    --nav-inset: 4px;
+    --nav-label-height: 44px;
+    --avatar-offset: 3rem;
+  }
+}

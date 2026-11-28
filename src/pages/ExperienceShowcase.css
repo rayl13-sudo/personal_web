@@ -1,0 +1,268 @@
+.site-layout--interior .route-content > div.experience-showcase {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.site-layout--interior .page-container:has(.experience-showcase) {
+  padding-bottom: 0;
+}
+
+.experience-showcase {
+  --experience-width: min(calc(100% - var(--site-gutter) * 2), var(--site-width));
+  --experience-deep: #161e33;
+  --experience-slate: #293858;
+  --experience-ink: #f4eff5;
+  --experience-muted: #d1d7eb;
+  --experience-peach: #efc6bc;
+  --experience-lavender: #d6cbe6;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 94% 66%, #34466a48, transparent 57%),
+    linear-gradient(180deg, #24314d 0 45%, var(--experience-deep) 67%, #232a40);
+  color: var(--experience-ink);
+}
+
+.experience-opening {
+  min-height: calc(100svh + clamp(7rem, 18svh, 11rem));
+}
+
+.experience-camera {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--site-header-space, 6rem) + 1.25rem) clamp(3rem, 7svh, 5rem);
+  isolation: isolate;
+  background:
+    linear-gradient(0deg, #24314d 0%, transparent 34%),
+    radial-gradient(ellipse at 79% 49%, #627cad90, transparent 49%),
+    radial-gradient(ellipse at 102% 0%, #776d974f, transparent 47%),
+    #263654;
+}
+
+.experience-camera__view {
+  display: grid;
+  align-items: center;
+  width: var(--experience-width);
+  margin-inline: auto;
+}
+
+.experience-showcase .experience-camera__copy {
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  overflow: visible;
+  isolation: auto;
+  transform-origin: 22% 53%;
+}
+
+.experience-showcase .experience-camera__copy::before,
+.experience-showcase .experience-camera__copy::after {
+  display: none;
+}
+
+.experience-showcase .experience-camera__fallback {
+  display: grid;
+  align-content: center;
+  width: var(--experience-width);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: calc(var(--site-header-space, 6rem) + 1.25rem) 3rem;
+}
+
+.experience-showcase .experience-camera__copy .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: fit-content;
+  margin-block-end: clamp(1.25rem, 4svh, 2rem);
+  padding: 0;
+  border: 0;
+  color: var(--experience-peach);
+  letter-spacing: 0.18em;
+}
+
+.experience-camera__copy .eyebrow::before {
+  width: 2.3rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.experience-showcase .experience-camera__copy h1 {
+  max-width: none;
+  color: var(--experience-ink);
+  font-size: clamp(3.85rem, 8.5vw, 8.2rem);
+  font-weight: 720;
+  line-height: 0.96;
+  letter-spacing: -0.082em;
+  word-spacing: 0.045em;
+  overflow-wrap: normal;
+  text-wrap: initial;
+}
+
+.experience-camera__copy h1 span {
+  display: block;
+}
+
+.experience-camera__copy h1 span + span {
+  margin-top: 0.045em;
+  color: var(--experience-lavender);
+}
+
+.experience-camera__copy p {
+  max-width: 41ch;
+  margin-top: clamp(1.35rem, 3.4vw, 2.45rem);
+  color: var(--experience-muted);
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.experience-camera__optics {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 43%;
+  display: grid;
+  place-items: center;
+  padding: clamp(3rem, 10vw, 9.25rem) var(--site-gutter) 1rem 0;
+  perspective: 1400px;
+  perspective-origin: 40% 48%;
+  pointer-events: none;
+}
+
+.experience-camera__lens {
+  position: relative;
+  width: min(83%, 29rem);
+  aspect-ratio: 1;
+  transform: rotateY(-7deg);
+  transform-style: preserve-3d;
+}
+
+.experience-camera__plane,
+.experience-camera__field,
+.experience-camera__beam {
+  position: absolute;
+  display: block;
+}
+
+.experience-camera__plane {
+  border: 1px solid #adb9df88;
+}
+
+.experience-camera__plane--far {
+  inset: 2% 6% 6% 13%;
+  transform: translateZ(-24px) rotateZ(-4deg);
+  background: linear-gradient(145deg, #a6a0d539, transparent 48%, #101a3777);
+  box-shadow: 0 2.5rem 4.5rem #1018316d;
+}
+
+.experience-camera__plane--near {
+  inset: 12% 13% -2% 3%;
+  transform: translateZ(16px);
+  background: linear-gradient(155deg, #b4bbe54c, #49608422 39%, #212d54de 70%, #758ac159);
+  box-shadow: inset 0 0 0 1.05rem #b3bee319, 0 0 2.4rem #97aceb35;
+}
+
+.experience-camera__field {
+  inset: 22% 21% 10% 14%;
+  transform: translateZ(18px);
+  border-block: 1px solid #c5c0e584;
+  background:
+    linear-gradient(120deg, #bca6cf25, transparent 42%),
+    repeating-linear-gradient(90deg, #9aaece23 0 1px, transparent 1px 13.5%),
+    linear-gradient(180deg, #2f416e66, #151f3c9c);
+}
+
+.experience-camera__beam {
+  inset: auto -1% 32% -14%;
+  height: 2px;
+  transform: translateZ(22px) rotateZ(-12deg);
+  background: linear-gradient(90deg, transparent 0%, #e5a99c52 24%, #ffd8c2 67%, transparent 100%);
+  box-shadow: 0 0 1.45rem 0.16rem #f2b4a549;
+}
+
+.experience-camera__focus {
+  grid-area: 1 / 1;
+  z-index: 2;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.16em 0.28em;
+  color: var(--experience-ink);
+  font-size: clamp(4rem, 12vw, 11.5rem);
+  font-weight: 760;
+  line-height: 0.9;
+  letter-spacing: -0.088em;
+  word-spacing: 0.045em;
+  transform-origin: 12% center;
+  pointer-events: none;
+}
+
+.experience-camera__focus::after {
+  display: block;
+  width: 0.9em;
+  height: 0.018em;
+  margin-top: 0.21em;
+  background: var(--experience-peach);
+  content: '';
+}
+
+@media (max-width: 760px) {
+  .experience-opening {
+    min-height: calc(100svh + clamp(4rem, 12svh, 7rem));
+  }
+
+  .experience-camera {
+    align-items: start;
+    padding-top: calc(var(--site-header-space, 6rem) + clamp(3rem, 9svh, 6.5rem));
+  }
+
+  .experience-showcase .experience-camera__copy h1 {
+    font-size: clamp(3.1rem, 9.1vw, 5.2rem);
+    line-height: 1;
+  }
+
+  .experience-camera__copy p {
+    max-width: 38ch;
+  }
+
+  .experience-camera__optics {
+    inset: 37% -16% 0 33%;
+    padding: 0 1rem 1rem;
+  }
+
+  .experience-camera__lens {
+    width: min(95%, 22rem);
+  }
+
+  .experience-camera__focus {
+    max-width: none;
+    font-size: clamp(3.8rem, 14.7vw, 6.6rem);
+  }
+}
+
+@media (max-height: 565px), (prefers-reduced-motion: reduce) {
+  .experience-opening {
+    min-height: 0;
+  }
+
+  .experience-camera {
+    position: relative;
+  }
+
+  .experience-camera__copy,
+  .experience-camera__lens {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .experience-camera__focus {
+    display: none;
+  }
+}

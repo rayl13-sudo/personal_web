@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
+import { RubberSegment } from './RubberSegment'
 
 const navigationItems = [
   { to: '/', label: 'Home' },
@@ -10,17 +11,26 @@ const navigationItems = [
 ]
 
 export function Navigation() {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const path = pathname.toLowerCase().replace(/\/+$/, '') || '/'
+  // Preserve the existing case-study URL while grouping internship work under Experience.
+  const sectionPath = path === '/projects/supercrawler' ? '/experience' : path
+  const activeIndex = navigationItems.findIndex(({ to }) => (
+    sectionPath === to || (to !== '/' && sectionPath.startsWith(`${to}/`))
+  ))
+  const activeItem = navigationItems[activeIndex]
+
   return (
-    <nav className="site-nav" aria-label="Main navigation">
-      <ul>
-        {navigationItems.map(({ to, label }) => (
-          <li key={to}>
-            <NavLink to={to} end={to === '/'}>
-              {label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+    <nav className="site-nav" aria-label="Main navigation" data-nav-section={activeItem?.to}>
+      {activeItem && (
+        <RubberSegment
+          items={navigationItems}
+          activeIndex={activeIndex}
+          isSection={activeItem.to !== path}
+          onSelect={navigate}
+        />
+      )}
     </nav>
   )
 }

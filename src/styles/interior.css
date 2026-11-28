@@ -1,0 +1,224 @@
+.site-layout--interior {
+  --color-background: var(--theme-paper);
+  --color-surface: var(--theme-surface);
+  --color-text: var(--theme-ink);
+  --color-text-muted: var(--theme-muted);
+  --color-border: var(--theme-rule);
+  --color-active: var(--theme-tint);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-tint);
+  --color-placeholder: var(--theme-tint);
+  --color-track: var(--palette-plum);
+  --color-track-ink: var(--palette-on-dark);
+  --color-thumb: var(--palette-cream);
+  --content-width: var(--site-width);
+  --control-radius: 9999px;
+  --interior-width: min(calc(100% - var(--site-gutter) * 2), var(--content-width));
+  --section-spacing: clamp(1.75rem, 4.5vw, 3.75rem);
+
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.site-layout--interior .page-container {
+  width: 100%;
+  padding-block: 0 calc(var(--section-spacing) * 1.35);
+}
+
+.site-layout--interior :is(.page-header-inner, .route-content > :not(.page-header), .footer-inner) {
+  width: var(--interior-width);
+  margin-inline: auto;
+}
+
+.site-layout--interior :is(main a, main button, main [tabindex], footer a) {
+  scroll-margin-block-start: var(--site-header-space, 6rem);
+}
+
+:where(.page-header) {
+  padding-block: calc(var(--site-header-space, 6rem) + clamp(1.75rem, 4.4vw, 4rem)) clamp(2.65rem, 7vw, 6rem);
+  background: var(--header-background);
+  color: var(--heading-text);
+}
+
+.site-layout--interior .eyebrow {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+.page-header .eyebrow {
+  margin-bottom: 0.9rem;
+  color: var(--heading-accent);
+}
+
+:where(.page-header) h1 {
+  max-width: 20ch;
+  font-size: clamp(2.65rem, 6.6vw, 6.5rem);
+  font-weight: 650;
+  line-height: 0.99;
+  letter-spacing: -0.058em;
+  word-spacing: 0.035em;
+}
+
+.page-header-inner > p {
+  max-width: 54ch;
+  margin-top: clamp(1rem, 2.8vw, 1.65rem);
+  color: var(--heading-description);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+}
+
+.page-header .back-link {
+  margin-bottom: clamp(0.6rem, 2vw, 1.45rem);
+  color: var(--heading-description);
+}
+
+.page-header :focus-visible {
+  outline-color: var(--heading-accent);
+}
+
+.site-layout--interior .tag-list li {
+  background: var(--theme-tint);
+  color: var(--theme-accent);
+  font-size: 0.8125rem;
+}
+
+.site-layout--interior .page-header .tag-list li {
+  border-color: color-mix(in srgb, var(--heading-text) 35%, transparent);
+  background: color-mix(in srgb, var(--heading-text) 8%, transparent);
+  color: var(--heading-text);
+}
+
+.page-header-inner > .button {
+  margin-top: 1.25rem;
+}
+
+.site-layout--interior .content-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.43fr) minmax(0, 1fr);
+  gap: 1.1rem clamp(1.5rem, 5vw, 4.25rem);
+  margin-top: var(--section-spacing);
+  padding-top: var(--section-spacing);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-layout--interior .page-header + .content-section {
+  margin-top: 0;
+  border: 0;
+}
+
+.site-layout--interior .section-heading {
+  margin: 0;
+}
+
+.site-layout--interior .section-heading h2 {
+  font-size: clamp(1.85rem, 3.5vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.047em;
+}
+
+.site-layout--interior .section-heading p {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+}
+
+.site-layout--interior .section-body {
+  min-width: 0;
+}
+
+.site-layout--interior .section-body > .tag-list:first-child {
+  margin-top: 0;
+}
+
+.site-layout--interior .card p {
+  font-size: 1rem;
+}
+
+.site-layout--interior .skills-grid .card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.site-layout--interior .education-card {
+  background: var(--theme-tint);
+}
+
+.site-layout--interior .timeline-item::before {
+  background: var(--theme-motif);
+}
+
+.site-layout--interior .timeline-content h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  letter-spacing: -0.055em;
+}
+
+.site-layout--interior .finding-summary {
+  border-left-color: var(--theme-accent);
+}
+
+.site-layout--interior .results-table {
+  overflow-wrap: anywhere;
+}
+
+.site-layout--interior .button-primary {
+  border-color: var(--theme-primary);
+  background: var(--theme-primary);
+  color: var(--theme-surface);
+}
+
+.site-layout--interior :is(.button-primary, .button-secondary):hover {
+  border-color: var(--theme-accent);
+  background: var(--theme-tint);
+  color: var(--theme-ink);
+}
+
+.site-layout--interior .page-header .hold-button {
+  --color-track: var(--theme-primary);
+  --color-thumb: var(--theme-surface);
+  --hold-fill: var(--theme-motif-secondary);
+}
+
+.site-layout--interior .site-footer {
+  border: 0;
+  background:
+    radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--theme-motif-secondary) 21%, transparent), transparent 56%),
+    var(--palette-plum);
+}
+
+.site-layout--interior .footer-inner {
+  padding-block: clamp(1.75rem, 5vw, 3.75rem);
+}
+
+.site-layout--interior .contact-links {
+  gap: 0.5rem;
+}
+
+.site-layout--interior .contact-links a {
+  padding-inline: clamp(0.75rem, 1.75vw, 1.15rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--control-radius);
+  color: var(--theme-ink);
+  text-decoration: none;
+}
+
+.site-layout--interior .site-footer .contact-links a {
+  border-color: rgb(247 242 233 / 34%);
+  color: var(--palette-cream);
+}
+
+.site-layout--interior :is(.site-footer, .section-body) .contact-links a:hover {
+  border-color: var(--theme-tint);
+  background: var(--theme-tint);
+  color: var(--theme-ink);
+}
+
+.site-layout--interior .contact-email {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 820px) {
+  .site-layout--interior .content-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(.page-header) h1 {
+    font-size: clamp(2.65rem, 8vw, 4.75rem);
+  }
+}

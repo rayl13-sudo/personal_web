@@ -1,0 +1,633 @@
+.experience-chapters {
+  --chapters-ink: var(--experience-ink, #f7f0e8);
+  --chapters-muted: var(--experience-muted, #c2c4d1);
+  --chapters-peach: var(--experience-peach, #efc6bc);
+  --chapters-lavender: var(--experience-lavender, #d6cbe6);
+  --chapters-rule: #c5c8df2e;
+
+  position: relative;
+  width: var(--experience-width, min(74rem, calc(100% - 3rem)));
+  max-width: calc(100% - 3rem);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 6vw, 5rem) clamp(6rem, 10vw, 9rem);
+  color: var(--chapters-ink);
+}
+
+.experience-chapters__layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.82fr) minmax(0, 2fr);
+  align-items: start;
+  column-gap: clamp(3rem, 7vw, 7rem);
+}
+
+.experience-chapters__index {
+  position: sticky;
+  top: 7rem;
+  padding-top: 0.35rem;
+}
+
+.experience-chapters__index h2,
+.experience-chapters__overview h3 {
+  margin: 0;
+  color: var(--chapters-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 450;
+  line-height: 1.6;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.experience-chapters__company {
+  margin: 2rem 0 1.2rem;
+  color: var(--chapters-ink);
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.07em;
+}
+
+.experience-chapters__role {
+  margin: 0;
+  color: var(--chapters-peach);
+  font-size: 0.98rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.experience-chapters__dates {
+  margin: 0.7rem 0 0;
+  color: var(--chapters-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  letter-spacing: -0.025em;
+}
+
+.experience-chapters__index-rule {
+  display: block;
+  width: 3.1rem;
+  height: 1px;
+  margin-top: 2rem;
+  background: var(--chapters-peach);
+  opacity: 0.6;
+}
+
+.experience-chapters__reading {
+  min-width: 0;
+}
+
+.experience-chapters__overview {
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.experience-chapters__overview > p {
+  max-width: 40rem;
+  margin: 0 0 2.8rem;
+  color: var(--chapters-ink);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.025em;
+}
+
+.experience-chapters__chapter {
+  position: relative;
+  border-top: 1px solid var(--chapters-rule);
+  padding-block: 1.8rem clamp(4rem, 7vw, 6rem);
+}
+
+.experience-chapters__chapter--matching {
+  padding-bottom: 0;
+}
+
+.experience-chapters__chapter-heading {
+  margin-bottom: 2rem;
+}
+
+.experience-chapters__chapter-heading h4 {
+  margin: 0;
+  color: var(--chapters-ink);
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+.experience-chapters__diagram {
+  position: relative;
+  margin: 0 0 2.5rem;
+}
+
+.experience-chapters__diagram-stage {
+  --diagram-gap: 1.7rem;
+  --diagram-color: var(--chapters-peach);
+  position: relative;
+  min-height: 13.2rem;
+  padding: 1.3rem 0 3.2rem;
+  isolation: isolate;
+}
+
+.experience-chapters__diagram-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -0.75rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(135deg, #27334f66, #27334f00 78%);
+  content: '';
+}
+
+.experience-chapters__geometry {
+  position: absolute;
+  inset: 1.3rem 0 3.2rem;
+  pointer-events: none;
+}
+
+.experience-chapters__geometry--lit {
+  color: var(--diagram-color);
+}
+
+.experience-chapters__geometry-nodes,
+.experience-chapters__diagram-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--diagram-gap);
+}
+
+.experience-chapters__geometry-nodes {
+  height: 100%;
+}
+
+.experience-chapters__geometry-node {
+  position: relative;
+  border: 1px solid currentColor;
+}
+
+.experience-chapters__parallel-lines {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.75rem;
+  width: 1.25rem;
+  height: 0.18rem;
+  background: currentColor;
+  box-shadow: 0 0.33rem 0 currentColor, 0 0.66rem 0 currentColor;
+  opacity: 0.65;
+}
+
+.experience-chapters__geometry-node:not(.experience-chapters__geometry-node--1) .experience-chapters__parallel-lines {
+  width: 0.75rem;
+  box-shadow: none;
+}
+
+.experience-chapters__connector {
+  position: absolute;
+  top: 50%;
+  width: var(--diagram-gap);
+  height: 1px;
+  background: currentColor;
+}
+
+.experience-chapters__connector::after {
+  position: absolute;
+  top: -0.16rem;
+  right: 0.12rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  rotate: 45deg;
+  content: '';
+}
+
+.experience-chapters__connector--first {
+  left: calc((100% - var(--diagram-gap) * 2) / 3);
+}
+
+.experience-chapters__connector--second {
+  right: calc((100% - var(--diagram-gap) * 2) / 3);
+}
+
+.experience-chapters__feedback-path {
+  position: absolute;
+  top: 100%;
+  right: calc((100% - var(--diagram-gap) * 2) / 6);
+  left: calc((100% - var(--diagram-gap) * 2) / 6);
+  height: 1.7rem;
+  border-inline: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0 0 0.45rem 0.45rem;
+}
+
+.experience-chapters__feedback-path::after {
+  position: absolute;
+  top: 0.18rem;
+  left: -0.19rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  rotate: -45deg;
+  content: '';
+}
+
+.experience-chapters__diagram-terms {
+  position: relative;
+  min-height: 8.7rem;
+  align-items: center;
+  text-align: center;
+}
+
+.experience-chapters__diagram-terms > span {
+  display: block;
+  padding: 0.8rem 0.4rem 0;
+  color: var(--chapters-ink);
+  font-size: clamp(0.7rem, 1.05vw, 0.88rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.experience-chapters__diagram-terms small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--chapters-muted);
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.experience-chapters__feedback-label {
+  position: absolute;
+  right: 23%;
+  bottom: 0.15rem;
+  left: 23%;
+  color: var(--chapters-muted);
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.experience-chapters__diagram figcaption {
+  margin-top: 0.7rem;
+  color: var(--chapters-muted);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__diagram-stage {
+  --diagram-color: var(--chapters-lavender);
+  min-height: 12.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__geometry {
+  bottom: 1.5rem;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__geometry-node {
+  border: 0;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__connector {
+  top: 23%;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__diagram-terms {
+  min-height: 9.7rem;
+  align-items: end;
+}
+
+.experience-chapters__diagram--matching .experience-chapters__diagram-terms > span {
+  padding-block: 4.6rem 0.6rem;
+}
+
+.experience-chapters__symbol {
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% 0;
+}
+
+.experience-chapters__symbol--0 {
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: -0.15em;
+}
+
+.experience-chapters__symbol--1 i:first-child {
+  position: absolute;
+  top: 0.2rem;
+  left: 1.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.experience-chapters__symbol--1 i:nth-child(2) {
+  position: absolute;
+  top: 1.5rem;
+  left: 0.7rem;
+  width: 2.1rem;
+  height: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem 1rem 0.15rem 0.15rem;
+}
+
+.experience-chapters__symbol--1 i:nth-child(3) {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.experience-chapters__symbol--2 {
+  border-left: 1px solid currentColor;
+  height: 2.7rem;
+  top: 0.75rem;
+  width: 2.7rem;
+}
+
+.experience-chapters__symbol--2 i {
+  position: absolute;
+  left: 0;
+  width: 1.2rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.experience-chapters__symbol--2 i::after {
+  position: absolute;
+  left: 100%;
+  top: -0.18rem;
+  width: 0.9rem;
+  height: 0.4rem;
+  border: 1px solid currentColor;
+  content: '';
+}
+
+.experience-chapters__symbol--2 i:nth-child(1) { top: 0.25rem; }
+.experience-chapters__symbol--2 i:nth-child(2) { top: 1.3rem; }
+.experience-chapters__symbol--2 i:nth-child(3) { top: 2.35rem; }
+
+.experience-chapters__contributions {
+  display: grid;
+  gap: 1.7rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.experience-chapters__contributions li {
+  position: relative;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--chapters-muted);
+  font-size: clamp(0.96rem, 1.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.experience-chapters__contributions li::before {
+  position: absolute;
+  top: 0.79em;
+  left: 0;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--chapters-peach);
+  content: '';
+}
+
+.experience-chapters__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.6rem;
+  margin: 2rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-chapters__technologies li {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--chapters-rule);
+  color: var(--chapters-lavender);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+.experience-chapters__case-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.3rem;
+  max-width: 100%;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid #efc6bc70;
+  color: var(--chapters-peach);
+  font-size: 0.84rem;
+  font-weight: 550;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.experience-chapters__case-link span {
+  flex-shrink: 0;
+}
+
+.experience-chapters__case-link:hover {
+  border-color: var(--chapters-ink);
+  color: var(--chapters-ink);
+}
+
+.experience-chapters__case-link:focus-visible {
+  outline: 2px solid var(--chapters-peach);
+  outline-offset: 0.35rem;
+}
+
+.experience-chapters__supporting {
+  grid-column: 2;
+  margin-top: clamp(4rem, 7vw, 6rem);
+  padding: 1.6rem 0 0;
+  border-top: 1px solid var(--chapters-rule);
+}
+
+.experience-chapters__supporting h3 {
+  margin: 0 0 0.7rem;
+  color: var(--chapters-ink);
+  font-size: 0.85rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.experience-chapters__supporting p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--chapters-muted);
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+  .experience-chapters__layout {
+    column-gap: 2.5rem;
+    grid-template-columns: minmax(11rem, 0.85fr) minmax(0, 2fr);
+  }
+
+  .experience-chapters__diagram-stage {
+    --diagram-gap: 1.15rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .experience-chapters {
+    padding-top: 3rem;
+    padding-bottom: 6rem;
+  }
+
+  .experience-chapters__layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.3rem;
+  }
+
+  .experience-chapters__index {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.25rem;
+  }
+
+  .experience-chapters__index h2,
+  .experience-chapters__company {
+    grid-column: 1 / 3;
+  }
+
+  .experience-chapters__company {
+    margin-block: 1.5rem 1rem;
+    font-size: 2.7rem;
+  }
+
+  .experience-chapters__role {
+    font-size: 0.94rem;
+  }
+
+  .experience-chapters__dates {
+    margin-top: 0.1rem;
+    align-self: center;
+  }
+
+  .experience-chapters__index-rule {
+    margin-top: 1.5rem;
+  }
+
+  .experience-chapters__overview {
+    padding-bottom: 2.5rem;
+  }
+
+  .experience-chapters__overview > p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+  }
+
+  .experience-chapters__supporting {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-chapters {
+    max-width: calc(100% - 2.5rem);
+  }
+
+  .experience-chapters__index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-chapters__index h2,
+  .experience-chapters__company {
+    grid-column: 1;
+  }
+
+  .experience-chapters__dates {
+    margin-top: 0.5rem;
+  }
+
+  .experience-chapters__chapter {
+    padding-bottom: 3.5rem;
+  }
+
+  .experience-chapters__chapter--matching {
+    padding-bottom: 0;
+  }
+
+  .experience-chapters__chapter-heading {
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .experience-chapters__chapter-heading h4 {
+    font-size: 1.7rem;
+  }
+
+  .experience-chapters__diagram-stage {
+    --diagram-gap: 0.75rem;
+    min-height: 12rem;
+  }
+
+  .experience-chapters__diagram-terms > span {
+    padding-inline: 0.2rem;
+    font-size: 0.65rem;
+  }
+
+  .experience-chapters__parallel-lines {
+    top: 0.7rem;
+    left: 0.5rem;
+  }
+
+  .experience-chapters__diagram--matching .experience-chapters__diagram-terms > span {
+    font-size: 0.62rem;
+  }
+
+  .experience-chapters__diagram--matching .experience-chapters__connector {
+    top: 25%;
+  }
+
+  .experience-chapters__symbol {
+    scale: 0.85;
+  }
+
+  .experience-chapters__contributions li {
+    padding-left: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.8;
+  }
+
+  .experience-chapters__technologies li {
+    font-size: 0.6rem;
+  }
+
+  .experience-chapters__case-link {
+    gap: 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-chapters__index {
+    position: static;
+  }
+
+  .experience-chapters__case-link {
+    transition: none;
+  }
+}
