@@ -3,7 +3,7 @@ import { ContentSection } from '../../components/ContentSection'
 import { Card } from '../../components/Card'
 import { Placeholder } from '../../components/Placeholder'
 import { PeterParkerArtwork } from '../../components/PeterParkerArtwork'
-import { peterParker } from '../../data/portfolio'
+import { contact, peterParker } from '../../data/portfolio'
 
 export function PeterParkerPage() {
   return (
@@ -53,7 +53,7 @@ export function PeterParkerPage() {
           <li>Integrated OSRM driving and walking routes, browser geolocation, editable endpoints, turn-by-turn directions, and route caching.</li>
           <li>Added Supabase authentication and PostgreSQL-backed profiles and reviews; automated testing and Vercel deployments through GitHub Actions.</li>
         </ul>
-        <p className="caption">Implementation details and dataset counts are summarized from my <a href="/resume.pdf">resume</a>. Data counts describe the documented project snapshot.</p>
+        <p className="caption">Implementation details and dataset counts are summarized from my <a href={contact.resumeUrl}>resume</a>. Data counts describe the documented project snapshot.</p>
       </ContentSection>
       <ContentSection title="Screenshots & demo">
         <div className="content-grid">

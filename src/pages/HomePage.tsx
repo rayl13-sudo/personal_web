@@ -50,8 +50,8 @@ function HomeFeaturedProject() {
       <div className="home-feature__body">
         <figure className="home-feature__figure">
           <div className="home-feature__image">
-            <img className="home-feature__map" src="/peterparker-campus-map.png" alt="Illustrated map of UC Irvine around Aldrich Park with campus parking areas highlighted." width="1440" height="920" />
-            <img className="home-feature__mascot" src="/peterparker-mascot.png" alt="" width="480" height="480" />
+            <img className="home-feature__map" src={peterParker.campusMapUrl} alt="Illustrated map of UC Irvine around Aldrich Park with campus parking areas highlighted." width="1440" height="920" />
+            <img className="home-feature__mascot" src={peterParker.mascotUrl} alt="" width="480" height="480" />
           </div>
           <figcaption>Campus map illustration · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption>
         </figure>

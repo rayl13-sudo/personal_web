@@ -24,6 +24,7 @@ npm run preview # Serve the production bundle locally
 ```text
 src/
   app/App.tsx              Route definitions
+  app/pagePaths.ts         Shared paths for the router and static route entries
   layouts/SiteLayout.tsx   Shared header, navigation, avatar, Outlet, and footer
   components/              Cards, tags, headings, timeline, case-study UI, contact links
   data/portfolio.ts        Shared skills, project information, and contact/resume URLs
@@ -100,6 +101,27 @@ The inline preview is an image rendered from the actual PDF, which avoids blank
 native PDF plugins in embedded browsers. The original PDF is linked for accessible
 text, full-size viewing, and downloading.
 
-For future static hosting, configure the host to serve `index.html` for application
-routes so direct visits and refreshes at nested URLs work. Vite handles this during
-local development and preview. Hosting and deployment are outside this foundation.
+## Deploying to GitHub Pages
+
+1. In the repository, open **Settings → Pages** and select **GitHub Actions** as
+   the source under **Build and deployment**.
+2. Open **Actions → Deploy to GitHub Pages** and choose **Run workflow**
+   on `main` for the first deployment. Later pushes to `main` deploy automatically.
+3. Open the site from the successful deployment. Until a custom domain is set,
+   the address is `https://rayl13-sudo.github.io/personal_web/`.
+
+The workflow reads the base path from GitHub Pages. Vite uses `/personal_web/`
+for the project site and `/` for a custom domain. The build emits an `index.html`
+for each route so direct visits and refreshes work on static hosting. For a local
+build with the project-site base, run `PAGES_BASE_PATH=/personal_web npm run build`.
+
+### Connect `rayli.me` when ready
+
+1. Verify `rayli.me` under your GitHub account's **Settings → Pages** using the DNS
+   TXT record GitHub provides.
+2. Set `rayli.me` as the **Custom domain** in the repository's **Settings → Pages**.
+   Then point the domain's apex DNS records to GitHub Pages using the
+   [GitHub apex-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain).
+3. Run the deployment workflow again so the site is built at `/`. After DNS and
+   the certificate are ready, enable **Enforce HTTPS** in the repository's Pages
+   settings.

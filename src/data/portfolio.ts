@@ -1,9 +1,11 @@
+const publicBase = import.meta.env.BASE_URL
+
 export const contact = {
   email: 'lraykun@gmail.com',
   linkedInUrl: 'https://www.linkedin.com/in/ruikunli11',
   githubUrl: 'https://github.com/rayl13-sudo',
-  resumeUrl: '/resume.pdf',
-  resumePreviewUrl: '/resume-preview.png',
+  resumeUrl: `${publicBase}resume.pdf`,
+  resumePreviewUrl: `${publicBase}resume-preview.png`,
 }
 
 export const skillGroups = [
@@ -20,6 +22,8 @@ export const peterParker = {
   technologies: ['JavaScript', 'Leaflet', 'FastAPI', 'PostgreSQL', 'Supabase', 'REST APIs'],
   to: '/projects/peterparker',
   repositoryUrl: 'https://github.com/rayl13-sudo/PeterParker',
+  campusMapUrl: `${publicBase}peterparker-campus-map.png`,
+  mascotUrl: `${publicBase}peterparker-mascot.png`,
 }
 
 export const superCrawlerTechnologies = ['Python', 'SQLite', 'Concurrent workers', 'Deduplication']

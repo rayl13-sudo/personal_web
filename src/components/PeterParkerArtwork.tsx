@@ -1,3 +1,4 @@
+import { peterParker } from '../data/portfolio'
 import './ProjectArtwork.css'
 
 type PeterParkerArtworkProps = {
@@ -10,14 +11,14 @@ export function PeterParkerArtwork({ wide = false }: PeterParkerArtworkProps) {
       <div className="project-artwork__composition">
         <img
           className="project-artwork__map"
-          src="/peterparker-campus-map.png"
+          src={peterParker.campusMapUrl}
           alt="Illustration of UC Irvine around Aldrich Park, highlighting Student Center and Anteater parking."
           width="1440"
           height="920"
         />
         <img
           className="project-artwork__mascot"
-          src="/peterparker-mascot.png"
+          src={peterParker.mascotUrl}
           alt=""
           width="480"
           height="480"
